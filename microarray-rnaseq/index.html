@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNAマイクロアレイとRNAシーケンシングの比較</title>
+<style>
+  body { font-family: "BIZ UDPGothic", "Yu Gothic", "Hiragino Sans", sans-serif; line-height: 1.7; color: #222; max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 1.5em; border-bottom: 3px solid #2b6cb0; padding-bottom: 6px; }
+  h2 { font-size: 1.2em; border-left: 6px solid #2b6cb0; padding-left: 8px; margin-top: 2em; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #999; padding: 6px 8px; vertical-align: top; }
+  thead th { background: #e6eef8; }
+  tbody th { background: #f5f5f5; text-align: left; white-space: nowrap; }
+  .note { font-size: 0.9em; color: #555; }
+  ul ul { margin-top: 2px; }
+  @media print {
+    body { padding: 0; font-size: 10.5pt; }
+    tr, li { page-break-inside: avoid; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>DNAマイクロアレイとRNAシーケンシングの比較</h1>
+<p>どちらも、たくさんの遺伝子の働き（mRNAの量）を一度に調べる技術。</p>
+
+<h2>1. 比較表</h2>
+<table>
+<thead><tr><th>観点</th><th>DNAマイクロアレイ</th><th>RNAシーケンシング（RNA-seq）</th></tr></thead>
+<tbody>
+<tr><th>しくみ</th><td>決まったプローブに結合した量を、光の明るさで測る</td><td>mRNA（を写したDNA）の配列を1本ずつ読み、本数を数える</td></tr>
+<tr><th>調べられる遺伝子</th><td>△ チップに載せた既知の遺伝子だけ</td><td>○ 未知の遺伝子や転写産物も見つかる</td></tr>
+<tr><th>測れる量の幅</th><td>△ 狭い。弱い光は背景に埋もれ、強い光は頭打ちになる</td><td>○ 広い。少ないものから多いものまで、数えた本数で測れる</td></tr>
+<tr><th>働きの弱い遺伝子</th><td>△ 見落としやすい</td><td>○ 読む量を増やせば拾える</td></tr>
+<tr><th>似た配列の区別</th><td>△ 似たプローブにも少し結合して、紛れることがある</td><td>○ 1塩基の違いまで区別できる</td></tr>
+<tr><th>新しい発見</th><td>× 基本的にできない</td><td>○ 選択的スプライシングの違い、融合遺伝子、変異なども見つかる</td></tr>
+<tr><th>対象の生物</th><td>△ チップが作られている生物だけ</td><td>○ ゲノムが未解読の生物でも調べられる</td></tr>
+<tr><th>費用</th><td>○ 安い</td><td>△ 高め（年々下がってきている）</td></tr>
+<tr><th>データ量・解析</th><td>○ 小さく、解析手法が確立している。普通のパソコンで扱える</td><td>△ 膨大で、高性能のコンピュータと専門知識が要る</td></tr>
+<tr><th>過去のデータ</th><td>○ 長年の蓄積が多く、比べやすい</td><td>△ 蓄積が増えている途中</td></tr>
+<tr><th>検査への実績</th><td>○ 手順が標準化され、乳がんの予後予測など臨床検査で使われてきた</td><td>△ 標準化が進んでいる途中</td></tr>
+</tbody>
+</table>
+<p class="note">（○ 得意、△ やや苦手、× できない）</p>
+
+<h2>2. 使い分け</h2>
+<ul>
+<li><strong>マイクロアレイが向く場面</strong>：調べたい遺伝子が決まっていて、たくさんの検体を安く、同じ方法で測りたいとき。臨床検査や、過去のデータと比べたいとき。</li>
+<li><strong>RNA-seqが向く場面</strong>：何が起きているか分からないものを網羅的に探したいとき。新しい遺伝子、働きの弱い遺伝子、研究例の少ない生物を調べるとき。</li>
+<li>近年はRNA-seqが主流になりつつあるが、マイクロアレイは費用が安く、解析手法も確立しているため、今も使われている。</li>
+</ul>
+
+<h2>3. マイクロアレイは塩基配列を読み取らない</h2>
+<ul>
+<li>マイクロアレイが測っているのは、<strong>決まった配列のプローブに、どれだけ結合したか（光の明るさ）</strong>だけ。塩基配列は読み取らない。</li>
+<li>各スポットのプローブの配列は、チップを作るときに<strong>こちらが決めて</strong>置いたもの。光ったら「このプローブと相補的な配列が検体の中にあった」と分かるが、それは<strong>答えを先に用意して照合している</strong>だけで、検体の配列を端から順に読んでいるわけではない。</li>
+</ul>
+<table>
+<thead><tr><th></th><th>DNAマイクロアレイ</th><th>RNA-seq</th></tr></thead>
+<tbody>
+<tr><th>わかること</th><td>用意した配列が「あるか・どれだけあるか」</td><td>検体の配列そのもの（1本ずつ読む）</td></tr>
+<tr><th>用意していない配列</th><td>見えない</td><td>見える</td></tr>
+<tr><th>1塩基の違い</th><td>結合の強さの差でしか分からず、紛れやすい</td><td>読んだ文字として直接わかる</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>全部の配列のプローブを並べれば読めるのでは？</strong>：理屈の上ではそうだが、25塩基の並び方は 4の25乗 ≒ <strong>1000兆通り</strong>。1枚のチップに載るのは百万個台なので、まったく足りない。</li>
+<li><strong>例外：配列の一部を「読む」チップ</strong>：すでに配列が分かっている範囲で、1塩基の違いを調べるものはある。
+  <ul>
+  <li><strong>一塩基多型（SNP）のチップ</strong>：決まった位置が、どの塩基かを判定する（対にしたプローブの方法）。</li>
+  <li><strong>リシーケンシング用チップ</strong>：特定の遺伝子の各位置について、A・T・G・Cの4通りのプローブを全部並べ、最もよく結合するもので塩基を決める。ミトコンドリアDNAや病原体の型調べに使われた。</li>
+  <li>どちらも、知っている配列のどこが違うかを確かめる方法で、未知の配列を最初から読めるわけではない。</li>
+  </ul>
+</li>
+</ul>
+
+<h2>4. 授業でのたとえ（案）</h2>
+<ul>
+<li><strong>マイクロアレイ</strong>：「答えの選択肢が決まった問題用紙」。用意した選択肢（プローブ）の中でしか答えられないが、採点（解析）は速く、安くできる。</li>
+<li><strong>RNA-seq</strong>：「書かれていることを全部書き写して、数える」。予想外のものも見つかるが、書き写す量が多く、整理に手間がかかる。</li>
+<li>別のたとえ：マイクロアレイは「名簿を読み上げて、返事があった人に○をつける」方法。名簿にない人がその場にいても気づけない。RNA-seqは「その場の全員に名前を書いてもらう」方法。</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物 資料　ES細胞とiPS細胞</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "BIZ UDPGothic", "Yu Gothic", "Hiragino Sans", sans-serif; line-height: 1.55; color: #222; max-width: 186mm; margin: 0 auto; padding: 16px 12px; font-size: 10.5pt; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #2b6cb0; padding-bottom: 4px; }
+  header h1 { font-size: 16pt; margin: 0; }
+  header .sub { font-size: 9.5pt; color: #444; }
+  .name { font-size: 10pt; white-space: nowrap; }
+  .name span { display: inline-block; border-bottom: 1px solid #333; min-width: 36mm; }
+  h2 { font-size: 12pt; background: #e6eef8; border-left: 6px solid #2b6cb0; padding: 2px 8px; margin: 12px 0 6px; }
+  h3 { font-size: 10.5pt; margin: 8px 0 2px; }
+  p { margin: 4px 0; }
+  .key { background: #fff3c4; padding: 0 3px; font-weight: bold; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; fill: #222; }
+  .expbox { display: flex; gap: 4mm; align-items: center; }
+  .expbox .exp { flex: 0 0 60%; }
+  .expbox p { flex: 1; margin: 0; font-size: 10pt; }
+  .twofig { display: flex; gap: 6mm; align-items: flex-start; }
+  .twofig figure { margin: 0; flex: 1; border: 1px solid #ccc; padding: 4px 6px; }
+  .twofig figcaption { font-weight: bold; font-size: 10pt; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0; font-size: 9pt; line-height: 1.45; }
+  th, td { border: 1px solid #888; padding: 2px 5px; vertical-align: top; }
+  .page2 h2 { margin: 8px 0 4px; }
+  thead th { background: #e6eef8; }
+  tbody th { background: #f5f5f5; text-align: left; white-space: nowrap; }
+  .legend { font-size: 9pt; color: #333; }
+  .flow { font-size: 9.5pt; background: #f7f7f7; border: 1px solid #ddd; padding: 4px 8px; }
+  .q { margin: 6px 0 0; }
+  .q li { margin-bottom: 4px; }
+  .lines { border-bottom: 1px solid #999; height: 7mm; }
+  .foot { font-size: 8pt; color: #666; margin-top: 8px; border-top: 1px solid #ccc; padding-top: 3px; }
+  .page2 { break-before: page; page-break-before: always; }
+  @media screen { .page2 { margin-top: 32px; border-top: 2px dashed #bbb; padding-top: 12px; } }
+  @media print { body { padding: 0; } tr, figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+<div><h1>ES細胞とiPS細胞</h1><div class="sub">生物　資料 ― 再生医療の原点から現在まで</div></div>
+<div class="name">　年　　組　　番　氏名 <span>&nbsp;</span></div>
+</header>
+
+<h2>1. 原点：分化した細胞の核に、すべての遺伝子は残っているか？</h2>
+<p>体の細胞は、もとをたどればすべて1個の受精卵からできている。では、腸や乳腺のように<strong>分化した細胞の核</strong>にも、体全体をつくる遺伝子はすべて残っているのだろうか。これを確かめたのが<strong>核移植</strong>の実験である。</p>
+
+<h3>① ガードンの実験（1962年、イギリス）― アフリカツメガエル</h3>
+<div class="expbox">
+<div class="exp">
+<svg viewBox="0 0 640 230" role="img" aria-label="ガードンの核移植実験の流れ">
+<defs><marker id="ahG" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6d5a"/></marker></defs>
+<g font-size="15" text-anchor="middle">
+<text x="90" y="18">オタマジャクシの</text>
+<circle cx="90" cy="52" r="24" fill="#fde2c8" stroke="#a0522d"/>
+<circle cx="90" cy="52" r="9" fill="#e07b39"/>
+<text x="90" y="96">小腸の上皮細胞</text>
+<circle cx="90" cy="152" r="30" fill="#fff6d5" stroke="#b8860b"/>
+<circle cx="90" cy="142" r="7" fill="#ccc"/>
+<path d="M82,134 L98,150 M98,134 L82,150" stroke="#c00" stroke-width="2.5"/>
+<text x="90" y="200">未受精卵</text>
+<text x="90" y="217">（紫外線で核を壊す）</text>
+<path d="M116,52 Q200,52 228,88" fill="none" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahG)"/>
+<text x="192" y="40" font-size="13">核だけを取り出して注入</text>
+<path d="M122,152 Q200,152 228,122" fill="none" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahG)"/>
+<circle cx="262" cy="105" r="32" fill="#fff6d5" stroke="#b8860b"/>
+<circle cx="262" cy="105" r="9" fill="#e07b39"/>
+<text x="262" y="158">核を移植した卵</text>
+<line x1="300" y1="105" x2="345" y2="105" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahG)"/>
+<ellipse cx="378" cy="105" rx="20" ry="14" fill="#6b8e23"/>
+<path d="M395,99 Q420,94 438,105 Q420,114 395,111 z" fill="#6b8e23"/>
+<circle cx="368" cy="100" r="2.5" fill="#fff"/>
+<text x="395" y="140">オタマジャクシ</text>
+<line x1="448" y1="105" x2="495" y2="105" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahG)"/>
+<rect x="500" y="82" width="130" height="46" rx="8" fill="#eef6e6" stroke="#6b8e23"/>
+<text x="565" y="101">成体のカエル</text>
+<text x="565" y="119" font-size="12">（一部が育った）</text>
+</g>
+</svg>
+</div>
+<p>分化した細胞の核から、カエルが1匹まるごとできた。<br>→ 分化した細胞の核にも、個体をつくる遺伝子はすべて残っている。これを<span class="key">核の全能性</span>という。<br>分化とは、遺伝子がなくなることではなく、<strong>はたらく遺伝子が切りかわること</strong>である。</p>
+</div>
+
+<h3>② クローンヒツジ「ドリー」（1996年誕生、イギリス）― 哺乳類で初めて</h3>
+<div class="expbox">
+<div class="exp">
+<svg viewBox="0 0 640 250" role="img" aria-label="クローンヒツジ・ドリーの核移植の流れ">
+<defs><marker id="ahD" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6d5a"/></marker></defs>
+<g stroke="#333" stroke-width="2">
+<line x1="33" y1="62" x2="33" y2="76"/><line x1="41" y1="62" x2="41" y2="76"/><line x1="51" y1="62" x2="51" y2="76"/><line x1="59" y1="62" x2="59" y2="76"/>
+<line x1="33" y1="167" x2="33" y2="181"/><line x1="41" y1="167" x2="41" y2="181"/><line x1="51" y1="167" x2="51" y2="181"/><line x1="59" y1="167" x2="59" y2="181"/>
+<line x1="383" y1="117" x2="383" y2="131"/><line x1="391" y1="117" x2="391" y2="131"/><line x1="401" y1="117" x2="401" y2="131"/><line x1="409" y1="117" x2="409" y2="131"/>
+<line x1="543" y1="117" x2="543" y2="131"/><line x1="551" y1="117" x2="551" y2="131"/><line x1="561" y1="117" x2="561" y2="131"/><line x1="569" y1="117" x2="569" y2="131"/>
+</g>
+<g stroke="#555" stroke-width="1.5">
+<ellipse cx="46" cy="55" rx="22" ry="13" fill="#fff"/><ellipse cx="22" cy="46" rx="8" ry="7" fill="#fff"/>
+<ellipse cx="46" cy="160" rx="22" ry="13" fill="#fff"/><ellipse cx="22" cy="151" rx="8" ry="7" fill="#333"/>
+<ellipse cx="396" cy="110" rx="22" ry="13" fill="#fff"/><ellipse cx="372" cy="101" rx="8" ry="7" fill="#333"/>
+<ellipse cx="556" cy="110" rx="22" ry="13" fill="#fff"/><ellipse cx="532" cy="101" rx="8" ry="7" fill="#fff"/>
+</g>
+<g font-size="13" text-anchor="middle">
+<text x="46" y="20">ヒツジA</text>
+<text x="46" y="96">（顔が白い）</text>
+<line x1="72" y1="55" x2="100" y2="55" stroke="#8a6d5a" stroke-width="2" marker-end="url(#ahD)"/>
+<circle cx="125" cy="55" r="20" fill="#fde2c8" stroke="#a0522d"/><circle cx="125" cy="55" r="8" fill="#e07b39"/>
+<text x="128" y="20">乳腺の細胞</text>
+<text x="46" y="125">ヒツジB</text>
+<text x="46" y="200">（顔が黒い）</text>
+<line x1="72" y1="160" x2="98" y2="160" stroke="#8a6d5a" stroke-width="2" marker-end="url(#ahD)"/>
+<circle cx="126" cy="160" r="24" fill="#fff6d5" stroke="#b8860b"/>
+<circle cx="126" cy="160" r="8" fill="none" stroke="#999" stroke-dasharray="3,2"/>
+<text x="126" y="200">未受精卵から</text>
+<text x="126" y="216">核を除く</text>
+<path d="M147,60 Q210,70 240,92" fill="none" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahD)"/>
+<path d="M152,155 Q210,145 240,128" fill="none" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahD)"/>
+<text x="272" y="66" font-size="14">電気刺激で融合</text>
+<circle cx="272" cy="110" r="30" fill="#fff6d5" stroke="#b8860b"/><circle cx="272" cy="110" r="9" fill="#e07b39"/>
+<text x="272" y="160" font-size="14">クローン胚</text>
+<line x1="308" y1="110" x2="352" y2="110" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahD)"/>
+<text x="392" y="70">代理母ヒツジC</text>
+<text x="392" y="152">（顔が黒い）</text>
+<text x="392" y="168">の子宮で育てる</text>
+<line x1="430" y1="110" x2="505" y2="110" stroke="#8a6d5a" stroke-width="2.5" marker-end="url(#ahD)"/>
+<text x="552" y="70" font-size="14" font-weight="bold">ドリー誕生</text>
+<text x="552" y="152">顔が白い</text>
+<text x="552" y="168">＝Aと同じ遺伝子</text>
+</g>
+<text x="320" y="243" font-size="13" text-anchor="middle">277個の融合卵から、生まれたのはドリー1頭だけ</text>
+</svg>
+</div>
+<p>哺乳類でも、おとなの体細胞の核が、卵の細胞質のはたらきで受精卵のような状態に戻る（<strong>初期化</strong>）ことがわかった。<br>
+→「卵の中にある、初期化させる物質がわかれば、卵がなくても初期化できるはず」という発想が、iPS細胞につながった。</p>
+</div>
+
+<h2>2. ES細胞とiPS細胞のつくり方</h2>
+<div class="twofig">
+<figure>
+<figcaption>ES細胞（胚性幹細胞）</figcaption>
+<svg viewBox="0 0 400 320" role="img" aria-label="ヒトの初期発生とES細胞の作製・分化">
+<defs><marker id="ahE" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6d5a"/></marker></defs>
+<g stroke="#8a6d5a" stroke-width="2" marker-end="url(#ahE)">
+<line x1="58" y1="45" x2="78" y2="45"/><line x1="133" y1="45" x2="153" y2="45"/><line x1="208" y1="45" x2="228" y2="45"/><line x1="283" y1="45" x2="303" y2="45"/>
+</g>
+<g stroke="#b8a040" stroke-width="1.2">
+<circle cx="32" cy="45" r="22" fill="#fbf3c8"/><circle cx="32" cy="45" r="5" fill="#e8a07a" stroke="none"/>
+<circle cx="107" cy="45" r="22" fill="#fffdf0"/><circle cx="98" cy="45" r="10" fill="#fbf3c8"/><circle cx="116" cy="45" r="10" fill="#fbf3c8"/>
+<circle cx="182" cy="45" r="22" fill="#fffdf0"/><circle cx="174" cy="37" r="8.5" fill="#fbf3c8"/><circle cx="190" cy="37" r="8.5" fill="#fbf3c8"/><circle cx="174" cy="53" r="8.5" fill="#fbf3c8"/><circle cx="190" cy="53" r="8.5" fill="#fbf3c8"/>
+<circle cx="257" cy="45" r="22" fill="#fffdf0"/>
+<circle cx="257" cy="45" r="6" fill="#fbf3c8"/><circle cx="268" cy="45" r="6" fill="#fbf3c8"/><circle cx="246" cy="45" r="6" fill="#fbf3c8"/><circle cx="262" cy="35" r="6" fill="#fbf3c8"/><circle cx="252" cy="35" r="6" fill="#fbf3c8"/><circle cx="262" cy="55" r="6" fill="#fbf3c8"/><circle cx="252" cy="55" r="6" fill="#fbf3c8"/>
+</g>
+<circle cx="345" cy="45" r="24" fill="#eaf5fb" stroke="#c49a6c" stroke-width="4"/>
+<ellipse cx="357" cy="45" rx="9" ry="14" fill="#d9826a"/>
+<line x1="360" y1="32" x2="372" y2="14" stroke="#555"/>
+<g font-size="13" text-anchor="middle">
+<text x="32" y="86">受精卵</text><text x="107" y="86">2細胞期</text><text x="182" y="86">4細胞期</text><text x="257" y="86">桑実胚</text><text x="345" y="86">胚盤胞</text>
+<text x="398" y="11" text-anchor="end">内部細胞塊</text>
+</g>
+<path d="M345,94 L345,128" stroke="#2a9d8f" stroke-width="3" fill="none" marker-end="url(#ahE)"/>
+<text x="338" y="115" font-size="12" text-anchor="end">内部細胞塊を取り出す</text>
+<ellipse cx="335" cy="160" rx="42" ry="12" fill="#cfe6f3" stroke="#6a9fb5"/><ellipse cx="335" cy="155" rx="42" ry="12" fill="#e8f4fa" stroke="#6a9fb5"/>
+<g fill="#d9826a"><circle cx="322" cy="155" r="4"/><circle cx="332" cy="153" r="4"/><circle cx="342" cy="156" r="4"/><circle cx="351" cy="153" r="4"/></g>
+<text x="335" y="189" font-size="13" text-anchor="middle">培養</text>
+<path d="M290,155 L215,155" stroke="#2a9d8f" stroke-width="3" fill="none" marker-end="url(#ahE)"/>
+<text x="252" y="143" font-size="11.5" text-anchor="middle">多能性と分裂能を</text>
+<text x="252" y="177" font-size="11.5" text-anchor="middle">もつ細胞を選ぶ</text>
+<ellipse cx="165" cy="160" rx="42" ry="12" fill="#cfe6f3" stroke="#6a9fb5"/><ellipse cx="165" cy="155" rx="42" ry="12" fill="#e8f4fa" stroke="#6a9fb5"/>
+<g fill="#e07b39"><circle cx="160" cy="153" r="3.5"/><circle cx="167" cy="152" r="3.5"/><circle cx="163" cy="158" r="3.5"/><circle cx="170" cy="157" r="3.5"/></g>
+<text x="165" y="189" font-size="14" font-weight="bold" text-anchor="middle">ES細胞</text>
+<path d="M165,197 L165,222" stroke="#8a6d5a" stroke-width="2.5" fill="none" marker-end="url(#ahE)"/>
+<text x="175" y="215" font-size="12">分化誘導</text>
+<rect x="5" y="228" width="390" height="88" rx="6" fill="#e3f1f8" stroke="#9cc6dc"/>
+<text x="14" y="246" font-size="12">ES細胞から分化した細胞の例</text>
+<ellipse cx="55" cy="275" rx="16" ry="10" fill="#d9534f"/><ellipse cx="55" cy="275" rx="8" ry="4" fill="#ec8a87"/>
+<g transform="rotate(-20 145 275)"><rect x="120" y="268" width="50" height="14" rx="4" fill="#e49a8a"/>
+<g stroke="#b5655a" stroke-width="1"><line x1="127" y1="268" x2="127" y2="282"/><line x1="133" y1="268" x2="133" y2="282"/><line x1="139" y1="268" x2="139" y2="282"/><line x1="145" y1="268" x2="145" y2="282"/><line x1="151" y1="268" x2="151" y2="282"/><line x1="157" y1="268" x2="157" y2="282"/><line x1="163" y1="268" x2="163" y2="282"/></g></g>
+<g stroke="#a85a7a" stroke-width="1.5" fill="none"><path d="M228,272 l-10,-10 M228,272 l-12,4 M228,272 l-4,-13 M228,272 L285,282 l6,-6 M285,282 l6,4"/></g>
+<circle cx="228" cy="272" r="6" fill="#f3c6d3" stroke="#a85a7a"/>
+<polygon points="340,262 356,266 360,280 348,290 332,286 328,271" fill="#f7dfa0" stroke="#c9a040"/><circle cx="344" cy="276" r="4.5" fill="#d98c6a"/>
+<g font-size="12.5" text-anchor="middle"><text x="55" y="307">血球</text><text x="145" y="307">心筋細胞</text><text x="250" y="307">神経細胞</text><text x="344" y="307">肝細胞</text></g>
+</svg>
+</figure>
+<figure>
+<figcaption>iPS細胞（人工多能性幹細胞）</figcaption>
+<svg viewBox="0 0 360 290" role="img" aria-label="iPS細胞の作製">
+<defs><marker id="ahI" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6d5a"/></marker></defs>
+<g fill="#f3d3b0" stroke="#c9a27e" stroke-width="1.5">
+<circle cx="60" cy="24" r="12"/>
+<rect x="47" y="39" width="26" height="46" rx="9"/>
+<rect x="36" y="42" width="9" height="38" rx="4"/><rect x="75" y="42" width="9" height="38" rx="4"/>
+<rect x="49" y="82" width="10" height="40" rx="4"/><rect x="61" y="82" width="10" height="40" rx="4"/>
+</g>
+<circle cx="80" cy="66" r="4" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<text x="92" y="62" font-size="13">皮膚などの</text>
+<text x="92" y="78" font-size="13">体細胞を採取</text>
+<path d="M60,130 L60,168" stroke="#8a6d5a" stroke-width="2.5" fill="none" marker-end="url(#ahI)"/>
+<ellipse cx="60" cy="200" rx="45" ry="13" fill="#cfe6f3" stroke="#6a9fb5"/><ellipse cx="60" cy="195" rx="45" ry="13" fill="#e8f4fa" stroke="#6a9fb5"/>
+<g fill="#e4a27f" stroke="#b7704f" stroke-width="0.8"><ellipse cx="44" cy="195" rx="6" ry="3.5"/><ellipse cx="58" cy="192" rx="6" ry="3.5"/><ellipse cx="72" cy="196" rx="6" ry="3.5"/><ellipse cx="52" cy="200" rx="6" ry="3.5"/><ellipse cx="66" cy="201" rx="6" ry="3.5"/></g>
+<text x="60" y="231" font-size="13" text-anchor="middle">体細胞を培養</text>
+<path d="M112,195 L228,195" stroke="#8a6d5a" stroke-width="2.5" fill="none" marker-end="url(#ahI)"/>
+<text x="170" y="180" font-size="13" text-anchor="middle">4つの遺伝子を導入</text>
+<text x="170" y="214" font-size="11.5" text-anchor="middle">（山中因子）</text>
+<ellipse cx="285" cy="200" rx="45" ry="13" fill="#cfe6f3" stroke="#6a9fb5"/><ellipse cx="285" cy="195" rx="45" ry="13" fill="#e8f4fa" stroke="#6a9fb5"/>
+<g fill="#e4a27f" stroke="#b7704f" stroke-width="0.8"><ellipse cx="269" cy="195" rx="6" ry="3.5"/><ellipse cx="283" cy="192" rx="6" ry="3.5"/><ellipse cx="297" cy="196" rx="6" ry="3.5"/><ellipse cx="277" cy="200" rx="6" ry="3.5"/><ellipse cx="291" cy="201" rx="6" ry="3.5"/></g>
+<text x="285" y="231" font-size="13" text-anchor="middle">遺伝子が入った細胞</text>
+<path d="M285,178 L285,98" stroke="#2a9d8f" stroke-width="3" fill="none" marker-end="url(#ahI)"/>
+<text x="275" y="132" font-size="12.5" text-anchor="end">初期化された</text>
+<text x="275" y="148" font-size="12.5" text-anchor="end">細胞を選ぶ</text>
+<ellipse cx="285" cy="75" rx="45" ry="13" fill="#cfe6f3" stroke="#6a9fb5"/><ellipse cx="285" cy="70" rx="45" ry="13" fill="#e8f4fa" stroke="#6a9fb5"/>
+<g fill="#e07b39"><circle cx="280" cy="68" r="3.5"/><circle cx="287" cy="67" r="3.5"/><circle cx="283" cy="73" r="3.5"/><circle cx="290" cy="72" r="3.5"/></g>
+<text x="285" y="45" font-size="14" font-weight="bold" text-anchor="middle">iPS細胞</text>
+<text x="180" y="276" font-size="12.5" text-anchor="middle">卵も胚も使わずに、多能性をもつ細胞ができる</text>
+</svg>
+</figure>
+</div>
+
+<section class="page2">
+<h2>3. ES細胞とiPS細胞をくらべよう</h2>
+<table>
+<thead><tr><th style="width:17%"></th><th style="width:41%">ES細胞</th><th>iPS細胞</th></tr></thead>
+<tbody>
+<tr><th>つくり方</th><td>受精卵が育った<strong>胚盤胞の内部細胞塊</strong>を取り出して培養する</td><td>体細胞に<strong>4つの遺伝子（山中因子）</strong>を入れて初期化する</td></tr>
+<tr><th>つくられた年</th><td>マウス 1981年／ヒト 1998年</td><td>マウス 2006年／ヒト 2007年（山中伸弥。2012年にガードンとともにノーベル賞）</td></tr>
+<tr><th>分化できる細胞</th><td colspan="2">どちらも胎盤以外のほぼすべての細胞に分化できる（<strong>多能性</strong>）</td></tr>
+<tr><th>倫理的な課題</th><td><strong>胚（生命のはじまり）を壊して</strong>つくる</td><td>胚を使わない（ただし、生殖細胞をつくる研究などに課題）</td></tr>
+<tr><th>拒絶反応</th><td>他人の細胞なので起こりうる</td><td>本人の細胞からつくれば起こりにくい</td></tr>
+<tr><th>がん化のおそれ</th><td colspan="2">どちらも、分化しきれずに残った細胞ががんのようになるおそれがある</td></tr>
+<tr><th>病気の細胞の再現</th><td>難しい</td><td><strong>患者本人の細胞からつくれる</strong>ので、病気の細胞をシャーレの中で再現できる</td></tr>
+</tbody>
+</table>
+
+<h2>4. 何に使われている？（2026年12月現在）</h2>
+<p class="legend">◎ 国が承認　○ 人で試している（治験・臨床研究）　△ 研究段階</p>
+<table>
+<thead><tr><th style="width:17%">使い方</th><th style="width:41%">ES細胞</th><th>iPS細胞</th></tr></thead>
+<tbody>
+<tr><th>再生医療<br><small>細胞を移植する</small></th><td>○ パーキンソン病・1型糖尿病・目の病気（加齢黄斑変性）で治験中（おもに海外）</td><td>◎ <strong>重症心不全の心筋シート、パーキンソン病の神経の細胞</strong>（2026年3月、世界で初めて条件・期限付きで承認）<br>○ 目の網膜・角膜、脊髄損傷、ひざの軟骨、1型糖尿病など</td></tr>
+<tr><th>細胞を薬として使う</th><td>△ 血液の細胞をつくる研究</td><td>○ 血小板（輸血用）、がんを攻撃する免疫細胞</td></tr>
+<tr><th>新しい薬を探す</th><td>△ 遺伝子を変えて病気のモデルをつくる</td><td>○ 患者の細胞から「病気の細胞」をつくり、すでにある薬の中から効くものを探す（ALSなどで治験）</td></tr>
+<tr><th>薬の安全性を調べる</th><td>△ 一部で使われている</td><td>実用化：iPS細胞からつくった心筋細胞で、薬が不整脈を起こさないか調べる</td></tr>
+<tr><th>発生のしくみの研究</th><td>研究の中心的な道具（遺伝子のはたらきを調べる）</td><td>△ ミニ臓器（オルガノイド）の研究</td></tr>
+</tbody>
+</table>
+
+<p class="flow"><strong>原点から実用化まで</strong>　1962 ガードン（核の全能性）→ 1981 マウスES細胞 → 1996 ドリー → 1998 ヒトES細胞 → 2006・2007 iPS細胞 → 2012 ノーベル賞 → 2014 iPS細胞からつくった網膜の細胞を初めて移植 → 2026 iPS細胞の製品を国が承認</p>
+
+<h2>5. 考えてみよう</h2>
+<ol class="q">
+<li>ガードンの実験で、分化した細胞の核からカエルが育ったことは、何を示しているか。「核の全能性」という言葉を使って説明しよう。
+<div class="lines"></div><div class="lines"></div></li>
+<li>iPS細胞は、ES細胞がもつ倫理的な課題を避けることができる。それはなぜか。
+<div class="lines"></div><div class="lines"></div></li>
+<li>患者本人の細胞からiPS細胞をつくれることは、治療薬を探すうえでどのように役立つか。
+<div class="lines"></div><div class="lines"></div></li>
+</ol>
+
+<p class="foot">参考：数研出版『生物』p.222〜223「参考 ES細胞とiPS細胞」。承認状況は JST サイエンスポータル（2026年3月18日）などによる。図は資料をもとに作図。</p>
+</section>
+
+</body>
+</html>

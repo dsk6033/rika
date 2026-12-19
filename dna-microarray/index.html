@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNAマイクロアレイ説明図</title>
+<meta name="claude:search" content="高校生物の授業用の、DNAマイクロアレイの仕組みを示す説明図。3つの使い道、基板(チップ)からスポット、1つのスポットの中のプローブへと順に拡大していく図と、1つの遺伝子を複数のスポットで調べること、スポットにプローブを混ぜない理由、光る仕組み、プローブの固定方法、検体に逆転写したDNAを使う理由、プローブと検体の鎖の向き(センス・アンチセンス)、二色比較の読み方、光った位置から遺伝子を特定する対応表、がん組織と正常組織を比べる6つの手順、一塩基多型の検出、全ゲノム型とフォーカス型を図で示す。理科の教材図、図解プリントのような見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+JP:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#10131a;--sub:#5a606b;--line:#d9dde3;--car:#c1121f;--pru:#0b4f8a;--gray:#6b7280;--org:#e07b00;--pale:#f5f7fa;--chip:#eef2f6;--spot:#c9d0d9}
+.org{fill:var(--org)}.chip{fill:var(--chip);stroke:var(--spot)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Literata","Noto Serif JP",serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:6px solid var(--ink);padding-top:28px;margin-top:24px}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.15;font-weight:600;margin:0 0 10px}
+header p{margin:0 0 8px;max-width:62ch;color:var(--sub)}
+h2{font-size:21px;font-weight:600;margin:0 0 4px;line-height:1.35}
+figure{margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+figcaption{color:var(--sub);font-size:15px;max-width:70ch;margin-top:6px}
+svg{display:block;width:100%;height:auto;margin-top:12px}
+svg text{fill:currentColor;font-family:"Noto Serif JP","Literata",serif}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 40px}
+.car{fill:var(--car)}.pru{fill:var(--pru)}.gr{fill:var(--gray)}.lt{fill:var(--line)}
+.sk{stroke:currentColor;fill:none}.skc{stroke:var(--car);fill:none}
+.sub{fill:var(--sub)!important}.em{fill:var(--car)!important;font-weight:600}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 36px;margin-top:8px}
+.card{border-top:3px solid var(--ink);padding-top:6px}.card svg{max-width:300px}
+h3{font-size:18px;font-weight:600;margin:6px 0 4px}.card p{margin:0;font-size:15px}
+.note{margin:4px 0 0;max-width:70ch}
+footer{max-width:1240px;margin:36px auto 40px;padding:14px 20px 0;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1>DNAマイクロアレイ:チップの中をのぞく</h1>
+<p>たくさんの遺伝子の働きを、一度にまとめて調べる技術。切手くらいのガラス板に、ヒトの遺伝子ほぼ全部ぶんの「釣り針」(プローブ)が、それぞれ何百万本ずつ並んでいる。</p>
+</header>
+<main>
+
+<figure>
+<h2>何に使うのか:3つの使い道</h2>
+<div class="uses">
+<div class="card">
+<svg viewBox="0 0 300 110" role="img" aria-label="赤・黄・緑に光るスポット">
+<circle cx="70" cy="55" r="28" fill="#e53935"/><circle cx="150" cy="55" r="28" fill="#f0b400"/><circle cx="230" cy="55" r="28" fill="#1f9d55"/>
+</svg>
+<h3>① 遺伝子発現の解析</h3>
+<p>がん組織と正常組織、薬を加えた細胞と加えていない細胞などで、どの遺伝子が活発に働いているかを比べる。乳がんの予後(再発しやすさ)の予測、薬が作用する経路の探索、刺激に対して遺伝子が働く順番の解明にも使う。</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 300 110" role="img" aria-label="一か所だけ塩基が違う2本のプローブのうち、片方にだけ検体が結合して光る">
+<g id="snpIcon"></g>
+</svg>
+<h3>② 一塩基多型の検出</h3>
+<p>一か所だけ塩基が違う「型」の個人差を調べる。病気のかかりやすさや、薬の効き方の研究に使う。</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 300 110" role="img" aria-label="がんの染色体では一部分が増えている">
+<text x="20" y="44" font-size="14">正常</text>
+<rect x="70" y="30" width="180" height="18" rx="9" class="gr" opacity=".45"/><rect x="140" y="30" width="30" height="18" class="car"/>
+<text x="20" y="86" font-size="14">がん</text>
+<rect x="70" y="72" width="210" height="18" rx="9" class="gr" opacity=".45"/><rect x="140" y="72" width="30" height="18" class="car"/><rect x="171" y="72" width="30" height="18" class="car"/>
+</svg>
+<h3>③ 染色体のコピー数異常の検出</h3>
+<p>染色体の一部が増えたり減ったりしていないかを調べる。増えた部分のスポットは強く光る。がんや先天性疾患の診断にも用いられる。</p>
+</div>
+</div>
+</figure>
+
+<figure>
+<h2>基板(チップ) → スポット → 1つのスポットの中</h2>
+<svg viewBox="0 0 1200 480" role="img" aria-label="基板(チップ)の一部を拡大するとスポットが並び、1つのスポットには同じ配列のプローブが数百万本並び、蛍光標識した検体DNAが結合すると光る">
+<defs>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="#1f9d55" opacity=".55"/></pattern>
+<filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<!-- ① チップ -->
+<text x="190" y="70" text-anchor="middle" font-size="19" font-weight="600">① 基板(チップ)</text>
+<rect x="60" y="100" width="260" height="260" rx="8" class="chip" stroke-width="1.5"/>
+<rect x="80" y="120" width="220" height="220" fill="#fff" stroke="#c9d0d9"/>
+<rect x="80" y="120" width="220" height="220" fill="url(#dots)"/>
+<rect x="220" y="160" width="40" height="40" class="skc" stroke-width="3"/>
+<text x="190" y="392" text-anchor="middle" font-size="15">約1.3cm角(切手くらい)</text>
+<text x="190" y="414" text-anchor="middle" font-size="15">スポットが約130万個</text>
+<line x1="260" y1="160" x2="400" y2="100" class="skc" stroke-dasharray="5 4"/>
+<line x1="260" y1="200" x2="400" y2="400" class="skc" stroke-dasharray="5 4"/>
+<!-- ② スポットの並び -->
+<text x="550" y="70" text-anchor="middle" font-size="19" font-weight="600">② スポットの並び(拡大)</text>
+<rect x="400" y="100" width="300" height="300" class="chip"/>
+<g id="grid"></g>
+<rect x="603" y="153" width="44" height="44" class="skc" stroke-width="3"/>
+<text x="550" y="432" text-anchor="middle" font-size="15">明るいほど、その遺伝子がよく働いている</text>
+<text x="550" y="454" text-anchor="middle" font-size="15" class="sub">1スポットは約0.01mm角</text>
+<line x1="647" y1="153" x2="780" y2="100" class="skc" stroke-dasharray="5 4"/>
+<line x1="647" y1="197" x2="780" y2="400" class="skc" stroke-dasharray="5 4"/>
+<!-- ③ 1つのスポットの中 -->
+<text x="970" y="70" text-anchor="middle" font-size="19" font-weight="600">③ 1つのスポットの中</text>
+<rect x="780" y="100" width="380" height="300" style="fill:var(--pale);stroke:var(--car);stroke-width:1.5"/>
+<text x="970" y="140" text-anchor="middle" font-size="14">蛍光色素をつけた検体のDNAが結合 → 光る</text>
+<line x1="981" y1="148" x2="981" y2="182" class="sk" stroke-width="1"/>
+<g id="probes"></g>
+<rect x="800" y="360" width="340" height="18" class="gr"/>
+<text x="1132" y="374" text-anchor="end" font-size="12" fill="#fff" style="fill:#fff">基板</text>
+<line x1="830" y1="240" x2="830" y2="360" class="sk" stroke-width="1"/>
+<line x1="826" y1="240" x2="834" y2="240" class="sk" stroke-width="1"/>
+<line x1="826" y1="360" x2="834" y2="360" class="sk" stroke-width="1"/>
+<text x="818" y="300" text-anchor="middle" font-size="12" transform="rotate(-90 818 300)">約25塩基</text>
+<text x="970" y="432" text-anchor="middle" font-size="15"><tspan class="em">同じ配列のプローブ</tspan>が数百万本(種類は1つだけ)</text>
+<text x="970" y="454" text-anchor="middle" font-size="15" class="sub">プローブ=遺伝子の一部を写した短いDNA</text>
+</svg>
+<figcaption>チップの一部を拡大すると、スポットが格子状に並んでいる。1つのスポットに入っているのは1種類のプローブだけで、同じものが数百万本ある。検体のDNAは、相補的な配列(A-T、G-C)をもつプローブにだけ結合する(ハイブリダイゼーション)。結合した本数が多いほど明るく光るので、明るさで発現量を測れる。</figcaption>
+</figure>
+
+<div class="pair">
+<figure>
+<h2>1つの遺伝子 = 複数のスポット</h2>
+<svg viewBox="0 0 560 290" role="img" aria-label="1つの遺伝子の別々の部分を写した11本のプローブを、11個のスポットに分けて置き、その光り方をまとめて発現量とする">
+<text x="40" y="44" font-size="15">遺伝子(数千塩基)</text>
+<rect x="40" y="56" width="480" height="18" class="pru" opacity=".25"/>
+<g id="gene"></g>
+<text x="280" y="250" text-anchor="middle" font-size="15">11個のスポットで、同じ遺伝子の別々の部分を調べる</text>
+<text x="280" y="274" text-anchor="middle" font-size="15" class="em">→ 光り方をまとめて、この遺伝子の発現量とする</text>
+</svg>
+<figcaption>遺伝子まるごとではなく、配列のごく一部(25塩基ほど)をプローブにする。1本だけでは信頼性が低いので、別々の部分を写したプローブを11本ほど用意する(代表的な製品の例)。</figcaption>
+</figure>
+
+<figure>
+<h2>なぜ1つのスポットに混ぜないのか</h2>
+<svg viewBox="0 0 560 290" role="img" aria-label="1種類だけなら光った位置で遺伝子Aとわかるが、A・B・Cを混ぜると、どの遺伝子が光らせたのか区別できない">
+<defs><filter id="glow2" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<text x="140" y="36" text-anchor="middle" font-size="17" font-weight="600">○ 1種類だけ</text>
+<text x="420" y="36" text-anchor="middle" font-size="17" font-weight="600">× 混ぜると</text>
+<circle cx="140" cy="130" r="64" fill="#1f9d55" opacity=".45" filter="url(#glow2)"/>
+<circle cx="420" cy="130" r="64" fill="#1f9d55" opacity=".45" filter="url(#glow2)"/>
+<circle cx="140" cy="130" r="62" style="fill:var(--pale);stroke:currentColor"/>
+<circle cx="420" cy="130" r="62" style="fill:var(--pale);stroke:currentColor"/>
+<g id="mix"></g>
+<text x="140" y="218" text-anchor="middle" font-size="14" class="sub">Aのプローブだけ</text>
+<text x="420" y="218" text-anchor="middle" font-size="14" class="sub">A・B・Cのプローブが混在</text>
+<text x="140" y="252" text-anchor="middle" font-size="15">光った → 遺伝子Aとわかる</text>
+<text x="420" y="252" text-anchor="middle" font-size="15" class="em">光った → A?B?C?</text>
+<text x="420" y="274" text-anchor="middle" font-size="15" class="em">区別できない</text>
+</svg>
+<figcaption>「どの位置に、どの遺伝子のプローブがあるか」が決まっているから、光った位置から遺伝子を特定できる。混ぜるとこの原理が成り立たない。</figcaption>
+</figure>
+</div>
+
+<div class="pair">
+<figure>
+<h2>光る仕組み:色素は検体のDNA側につける</h2>
+<svg viewBox="0 0 560 290" role="img" aria-label="レーザーを当てると、検体DNAについた色素が励起されて別の色の蛍光を出す。結合しなかったものは洗い流されるので、結合した場所だけが光る">
+<defs>
+<marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker>
+<marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9d55"/></marker>
+<marker id="ahK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10131a"/></marker>
+<filter id="glow4" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<text x="40" y="44" font-size="14" font-weight="600" style="fill:#2f6fd6">レーザー</text>
+<line x1="44" y1="58" x2="150" y2="110" stroke="#2f6fd6" stroke-width="3" marker-end="url(#ahB)"/>
+<polyline points="176,108 186,96 194,100 204,86 212,90 222,76 230,80 242,64" fill="none" stroke="#1f9d55" stroke-width="3" marker-end="url(#ahG)"/>
+<text x="250" y="60" font-size="14" font-weight="600" style="fill:#1f9d55">蛍光(色の違う光)</text>
+<rect x="105" y="160" width="12" height="80" class="pru"/>
+<rect x="155" y="160" width="12" height="80" class="pru"/>
+<line x1="173" y1="128" x2="173" y2="236" class="sk" stroke-width="3" opacity=".8"/>
+<circle cx="173" cy="120" r="8" fill="#1f9d55" filter="url(#glow4)"/>
+<rect x="205" y="160" width="12" height="80" class="pru"/>
+<line x1="223" y1="128" x2="223" y2="236" class="sk" stroke-width="3" opacity=".8"/>
+<circle cx="223" cy="120" r="8" fill="#1f9d55" filter="url(#glow4)"/>
+<line x1="236" y1="140" x2="262" y2="140" class="sk" stroke-width="1"/>
+<text x="268" y="136" font-size="13">色素は検体のDNA側</text>
+<text x="268" y="154" font-size="13" class="sub">(プローブにはつけない)</text>
+<rect x="40" y="240" width="270" height="14" class="gr"/>
+<rect x="360" y="160" width="12" height="80" class="pru"/>
+<rect x="400" y="160" width="12" height="80" class="pru"/>
+<rect x="350" y="240" width="170" height="14" class="gr"/>
+<line x1="450" y1="196" x2="480" y2="136" class="sk" stroke-width="3" opacity=".8"/>
+<circle cx="484" cy="128" r="8" fill="#1f9d55" opacity=".45"/>
+<line x1="430" y1="110" x2="520" y2="110" class="sk" stroke-width="2" marker-end="url(#ahK)"/>
+<text x="475" y="98" text-anchor="middle" font-size="13">洗い流す</text>
+<text x="435" y="276" text-anchor="middle" font-size="13" class="sub">結合しなかったもの</text>
+<text x="175" y="276" text-anchor="middle" font-size="13">結合した場所だけが光る</text>
+</svg>
+<figcaption>レーザーの光エネルギーを吸収した色素が励起され、別の波長の光(蛍光)を出す。結合しなかったものは洗い流されるので、結合した場所だけが光り、明るさは結合した本数(発現量)に比例する。二色比較ではシアニン3(緑)とシアニン5(赤)がよく使われる。</figcaption>
+</figure>
+
+<figure>
+<h2>プローブの固定方法は2通り</h2>
+<svg viewBox="0 0 560 290" role="img" aria-label="合成済みのDNAを機械で点着する方法と、光を使って基板上で1塩基ずつ合成する方法">
+<line x1="280" y1="20" x2="280" y2="270" stroke="#d9dde3"/>
+<text x="140" y="40" text-anchor="middle" font-size="17" font-weight="600">点着する</text>
+<text x="140" y="64" text-anchor="middle" font-size="13" class="sub">合成済みのDNAを機械で置く</text>
+<rect x="182" y="92" width="16" height="78" class="gr"/>
+<polygon points="182,170 198,170 190,186" class="gr"/>
+<text x="206" y="120" font-size="13">ピン</text>
+<circle cx="190" cy="200" r="5" class="pru"/>
+<ellipse cx="70" cy="218" rx="14" ry="5" class="pru" opacity=".6"/>
+<ellipse cx="110" cy="218" rx="14" ry="5" class="pru" opacity=".6"/>
+<ellipse cx="150" cy="218" rx="14" ry="5" class="pru" opacity=".6"/>
+<rect x="40" y="222" width="200" height="16" class="chip"/>
+<text x="140" y="266" text-anchor="middle" font-size="13">1か所ずつ置いていく</text>
+<text x="420" y="40" text-anchor="middle" font-size="17" font-weight="600">基板上で合成する</text>
+<text x="420" y="64" text-anchor="middle" font-size="13" class="sub">光を使い、1塩基ずつ化学合成</text>
+<g id="synth"></g>
+<rect x="310" y="222" width="220" height="16" class="chip"/>
+<text x="420" y="266" text-anchor="middle" font-size="13" class="em">数百万個を高密度に並べられる</text>
+</svg>
+<figcaption>基板上で合成する方法は、半導体と同じ光リソグラフィーの技術を使う。光を当てた場所だけに次の塩基がつながるので、場所ごとに違う配列を同時に作れる。プローブは「差し込む」のではなく「固定する・合成する」。</figcaption>
+</figure>
+</div>
+
+<figure>
+<h2>検体にmRNAではなく、逆転写したDNAを使う理由(二色式の場合)</h2>
+<div class="uses">
+<div class="card">
+<svg viewBox="0 0 300 110" role="img" aria-label="RNAはちぎれやすく、DNAは安定している">
+<text x="16" y="42" font-size="14">RNA</text>
+<path d="M70 36h50M132 36h38M184 36h28M226 36h54" stroke="#c1121f" stroke-width="4"/>
+<text x="16" y="88" font-size="14">DNA</text>
+<g id="dnaIcon"></g>
+</svg>
+<h3>① 安定性</h3>
+<p>RNAは分解酵素で壊れやすく扱いにくい。DNAは化学的に安定で、洗浄や加熱などの工程に耐えられる。</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 300 110" role="img" aria-label="逆転写のときに色素付きの材料が取り込まれる">
+<g id="labelIcon"></g>
+</svg>
+<h3>② 標識のしやすさ</h3>
+<p>逆転写のときに、蛍光色素付きの材料をそのまま取り込ませられるので、均一に標識できる。</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 300 110" role="img" aria-label="プローブと検体がDNA同士の二本鎖をつくる">
+<g id="pairIcon"></g>
+</svg>
+<h3>③ 結合の安定性</h3>
+<p>プローブ(一本鎖DNA)との間でDNA同士の二本鎖をつくるほうが、実験条件を調整しやすく、結果が安定する。</p>
+</div>
+</div>
+<figcaption>一色式の代表的な製品(Affymetrix社)では、逆転写したあと、もう一度RNA(cRNA)に写し直して増やし、標識してチップに流す。逆転写で作ったDNAは、もとのmRNAの量を反映しているので、発現量の指標として使える。RNAを直接標識する方法もあり、一部の手法で使われている。現在は、逆転写のあとに増幅してから標識する方法が主流。</figcaption>
+</figure>
+
+<figure>
+<h2>プローブはセンス鎖か(鎖の向き)</h2>
+<svg viewBox="0 0 1200 300" role="img" aria-label="mRNAはセンス鎖と同じ配列、逆転写したDNAはアンチセンス側で色素がつく、それと結合するプローブはセンス側の配列">
+<g id="strand"></g>
+</svg>
+<figcaption>検体のmRNAはセンス鎖(コード鎖)と同じ配列で、TがUになるだけ。逆転写で作ったDNAはアンチセンス側になり、蛍光色素はこの検体側の鎖につく。結合するには、プローブは相補的なセンス側の配列である必要がある。ただしこれは一般的な設計で、検体側をセンス鎖にそろえてプローブをアンチセンスにする製品もある。使う製品の仕様書で確かめると確実。</figcaption>
+</figure>
+
+<figure>
+<h2>二色で比べる:プローブは1種類のまま、検体が奪い合う</h2>
+<svg viewBox="0 0 1200 270" role="img" aria-label="がん組織の検体を赤、正常組織の検体を緑で標識して同じチップに流すと、1種類のプローブに両方が奪い合うように結合し、赤ならがんで多く、緑なら正常で多く、黄なら同じくらい働いている">
+<defs><filter id="glow3" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle cx="60" cy="96" r="9" fill="#e53935" filter="url(#glow3)"/>
+<text x="80" y="102" font-size="15">がん組織の検体DNA(赤)</text>
+<circle cx="60" cy="140" r="9" fill="#1f9d55" filter="url(#glow3)"/>
+<text x="80" y="146" font-size="15">正常組織の検体DNA(緑)</text>
+<text x="40" y="190" font-size="14" class="sub">同じチップに一緒に流す</text>
+<line x1="330" y1="125" x2="392" y2="125" class="sk" stroke-width="2"/><polygon points="400,125 388,118 388,132" fill="currentColor"/>
+<text x="550" y="38" text-anchor="middle" font-size="16" font-weight="600">1つのスポット</text>
+<rect x="420" y="52" width="260" height="168" style="fill:var(--pale);stroke:currentColor"/>
+<g id="two"></g>
+<rect x="430" y="196" width="240" height="14" class="gr"/>
+<line x1="700" y1="125" x2="762" y2="125" class="sk" stroke-width="2"/><polygon points="770,125 758,118 758,132" fill="currentColor"/>
+<text x="960" y="38" text-anchor="middle" font-size="16" font-weight="600">読み取った色(赤と緑の比率)</text>
+<circle cx="830" cy="112" r="34" fill="#e53935" filter="url(#glow3)"/>
+<circle cx="960" cy="112" r="34" fill="#f0b400" filter="url(#glow3)"/>
+<circle cx="1090" cy="112" r="34" fill="#1f9d55" filter="url(#glow3)"/>
+<text x="830" y="180" text-anchor="middle" font-size="15" font-weight="600">赤</text>
+<text x="960" y="180" text-anchor="middle" font-size="15" font-weight="600">黄</text>
+<text x="1090" y="180" text-anchor="middle" font-size="15" font-weight="600">緑</text>
+<text x="830" y="204" text-anchor="middle" font-size="14">がんで多く働く</text>
+<text x="960" y="204" text-anchor="middle" font-size="14">同じくらい</text>
+<text x="1090" y="204" text-anchor="middle" font-size="14">正常で多く働く</text>
+</svg>
+<figcaption>赤(シアニン5)と緑(シアニン3)で標識した2つの検体が、同じ1種類のプローブに奪い合うように結合する。光の色の比率から、どちらの組織でその遺伝子が多く働いているかが一度にわかる。</figcaption>
+</figure>
+
+<figure>
+<h2>がん組織と正常組織を比べる手順(乳がんの例)</h2>
+<svg viewBox="0 0 1200 480" role="img" aria-label="がん組織と正常組織からmRNAを取り出し、逆転写で赤と緑の色素を付け、同じ量を混ぜて1枚のチップに流し、2種類のレーザーで読み取り、スポットごとに赤÷緑を計算して、候補の遺伝子を別の方法で確かめる">
+<line x1="400" y1="10" x2="400" y2="470" stroke="#d9dde3"/>
+<line x1="800" y1="10" x2="800" y2="470" stroke="#d9dde3"/>
+<line x1="10" y1="240" x2="1190" y2="240" stroke="#d9dde3"/>
+<g id="flow"></g>
+</svg>
+<figcaption>1人分だけでは偶然の差が混ざるので、何十人分も測り、くり返し差が出る遺伝子だけを統計的に選ぶ。乳がんの一部では HER2 という遺伝子が強く働いており、このタイプには HER2 をねらった薬(分子標的薬)が使われる。一色式のチップでは、がんと正常を別々のチップで測り、明るさを後から比べる。</figcaption>
+</figure>
+
+<figure>
+<h2>どこが光ったら何の遺伝子か:位置と遺伝子の対応表</h2>
+<svg viewBox="0 0 1200 310" role="img" aria-label="スキャン画像の格子を合わせて各スポットの明るさを数値にし、位置・プローブID・遺伝子名の対応表と照らし合わせて一覧にする">
+<g id="map"></g>
+</svg>
+<figcaption>チップを作るときに、各位置(座標)にどの遺伝子のプローブを置くかを設計図どおりに決めてある。製品には、位置・プローブID・遺伝子名を結びつけた注釈ファイル(対応表)が付いている。人が目で判断するのではなく、ソフトウェアが自動で読み取る。表のIDと数値は説明用の例。</figcaption>
+</figure>
+
+<div class="pair">
+<figure>
+<h2>一塩基多型の検出:1か所だけ違うプローブを対にする</h2>
+<svg viewBox="0 0 560 290" role="img" aria-label="1か所だけ塩基がAとGで違うプローブを対にして並べると、型Aの人の検体はAのプローブによく結合して光る">
+<g id="snp"></g>
+<text x="280" y="285" text-anchor="middle" font-size="15" class="em">→ この人の型は「A」と判定</text>
+</svg>
+<figcaption>一か所だけ塩基が違うプローブを対にして並べ、検体のDNAがどちらによく結合するかで型を判定する。</figcaption>
+</figure>
+
+<figure>
+<h2>全ゲノム型と目的別(フォーカス型)</h2>
+<svg viewBox="0 0 560 290" role="img" aria-label="全ゲノム型はヒトの遺伝子ほぼすべてを載せ、フォーカス型は数十から数千の遺伝子に絞る">
+<defs><pattern id="dots2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#1f9d55" opacity=".6"/></pattern></defs>
+<rect x="60" y="40" width="160" height="160" rx="6" class="chip"/>
+<rect x="72" y="52" width="136" height="136" fill="url(#dots2)"/>
+<rect x="340" y="40" width="160" height="160" rx="6" class="chip"/>
+<g id="focus"></g>
+<text x="140" y="228" text-anchor="middle" font-size="16" font-weight="600">全ゲノム型</text>
+<text x="140" y="252" text-anchor="middle" font-size="13">ヒトの遺伝子ほぼすべて</text>
+<text x="140" y="272" text-anchor="middle" font-size="13" class="sub">研究で網羅的に探す</text>
+<text x="420" y="228" text-anchor="middle" font-size="16" font-weight="600">目的別(フォーカス型)</text>
+<text x="420" y="252" text-anchor="middle" font-size="13">がん関連など、数十〜数千遺伝子</text>
+<text x="420" y="272" text-anchor="middle" font-size="13" class="sub">安く、診断に使いやすい</text>
+</svg>
+<figcaption>ヒトの遺伝子は約2万3千。全ゲノム型の代表的な製品は、約1.3cm角の基板に約5万4千セットのプローブを並べる(転写産物単位で数えるため、遺伝子数より多い)。</figcaption>
+</figure>
+</div>
+
+<figure>
+<h2>補足:今も使われる理由</h2>
+<p class="note">近年は次世代シーケンサーによるRNAシーケンスが主流になりつつある。それでもマイクロアレイは、費用が安く、解析手法も確立しているため、今も使われている。</p>
+</figure>
+</main>
+<footer>数値は代表的な市販品(Affymetrix社 Human Genome U133 Plus 2.0)の例。手順の表の明るさは説明用の例。図は模式図で、大きさや本数の比率は実際とは異なる。</footer>
+
+<script>
+{
+const NS='',G='#1f9d55';
+const B=[.9,.2,.5,.1,.7,.3,.4,.8,.15,.6,1,.25,.1,.5,.95,.35,.2,.7,.65,.3,.05,.85,.45,.55,.2,.75,.4,.1,.9,.3,.5,.15,.6,.35,.8,.25];
+document.getElementById('grid').innerHTML=B.map((b,n)=>{const i=n%6,j=Math.floor(n/6);return `<circle cx="${425+50*i}" cy="${125+50*j}" r="17" fill="${G}" fill-opacity="${.08+.92*b}" stroke="#c9d0d9"/>`}).join('');
+const SEQ=['car','org','pru','gr','car'];
+const bound=[1,3,4,7,8];
+let p='';
+for(let k=0;k<10;k++){
+  const x=845+30*k;
+  SEQ.forEach((c,s)=>{p+=`<rect x="${x}" y="${240+24*s}" width="10" height="24" class="${c}" stroke="currentColor" stroke-width=".6"/>`});
+  if(bound.includes(k)){p+=`<line x1="${x+16}" y1="200" x2="${x+16}" y2="356" class="sk" stroke-width="2.5" opacity=".75"/><circle cx="${x+16}" cy="193" r="6" fill="${G}" filter="url(#glow)"/>`}
+}
+document.getElementById('probes').innerHTML=p;
+const GB=[.8,.7,.85,.75,.9,.7,.8,.65,.85,.75,.8];
+document.getElementById('gene').innerHTML=GB.map((b,k)=>{const x=52+42*k,cx=x+7;return `<rect x="${x}" y="56" width="14" height="18" class="car"/><line x1="${cx}" y1="78" x2="${cx}" y2="178" class="sk" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/><rect x="${cx-15}" y="182" width="30" height="30" class="chip"/><circle cx="${cx}" cy="197" r="10" fill="${G}" opacity="${b}" filter="url(#glow)"/>`}).join('');
+const one=Array(7).fill('car'),mixed=['car','pru','gr','car','gr','pru','car'];
+const bars=(cx,cols)=>cols.map((c,k)=>`<rect x="${cx-49+15*k}" y="100" width="8" height="58" class="${c}"/>`).join('');
+const lab=(cx,ls)=>ls.map((l,k)=>`<text x="${cx-45+15*k}" y="94" text-anchor="middle" font-size="11">${l}</text>`).join('');
+document.getElementById('mix').innerHTML=bars(140,one)+lab(140,Array(7).fill('A'))+bars(420,mixed)+lab(420,['A','B','C','A','C','B','A']);
+const tw=['r','g','r','r','g','r','g'];
+document.getElementById('two').innerHTML=tw.map((t,k)=>{const x=445+32*k;return `<rect x="${x}" y="130" width="10" height="66" class="pru"/><line x1="${x+16}" y1="100" x2="${x+16}" y2="192" class="sk" stroke-width="2.5" opacity=".75"/><circle cx="${x+16}" cy="92" r="6" fill="${t=='r'?'#e53935':'#1f9d55'}" filter="url(#glow3)"/>`}).join('');
+}
+</script>
+<script>
+{
+const R='#e53935',GN='#1f9d55',Y='#f0b400',CAR='#c1121f';
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const arrow=(x1,y,x2)=>`<line x1="${x1}" y1="${y}" x2="${x2-8}" y2="${y}" class="sk" stroke-width="2"/><polygon points="${x2},${y} ${x2-10},${y-6} ${x2-10},${y+6}" fill="currentColor"/>`;
+const tube=(x,y,inner)=>`<path d="M${x} ${y}v36a14 14 0 0 0 28 0v-36" fill="#fff" class="sk" stroke-width="1.5"/>${inner}`;
+const wave=(x,y)=>`<path d="M${x} ${y}q3-5 6 0t6 0t6 0" class="sk" stroke-width="1.4"/>`;
+const head=(ox,oy,n,t)=>`<circle cx="${ox+26}" cy="${oy+28}" r="15" fill="${CAR}"/>`+T(ox+26,oy+33,n,'text-anchor="middle" font-size="15" font-weight="600" style="fill:#fff"')+T(ox+50,oy+34,t,'font-size="17" font-weight="600"');
+const cap=(ox,oy,s)=>T(ox+200,oy+224,s,'text-anchor="middle" font-size="13.5" class="sub"');
+const S=[
+(ox,oy)=>head(ox,oy,1,'組織からmRNAを取り出す')
+ +`<ellipse cx="${ox+80}" cy="${oy+88}" rx="44" ry="24" fill="#f6c9cc" stroke="${CAR}"/>`+T(ox+80,oy+93,'がん組織','text-anchor="middle" font-size="13"')
+ +`<ellipse cx="${ox+80}" cy="${oy+158}" rx="44" ry="24" fill="#f8e6d6" stroke="#b08a6a"/>`+T(ox+80,oy+163,'正常組織','text-anchor="middle" font-size="13"')
+ +arrow(ox+132,oy+88,ox+196)+arrow(ox+132,oy+158,ox+196)
+ +tube(ox+206,oy+66,wave(ox+211,oy+84)+wave(ox+211,oy+96))
+ +tube(ox+206,oy+136,wave(ox+211,oy+154)+wave(ox+211,oy+166))
+ +T(ox+248,oy+93,'mRNA','font-size="13"')+T(ox+248,oy+163,'mRNA','font-size="13"')
+ +cap(ox,oy,'同じ患者のがんと正常から、全部のmRNAを取り出す'),
+(ox,oy)=>head(ox,oy,2,'逆転写しながら色を付ける')
+ +T(ox+30,oy+93,'がん由来','font-size="13"')+T(ox+30,oy+163,'正常由来','font-size="13"')
+ +[0,1,2,3].map(i=>{const x=ox+110+64*i;return `<line x1="${x}" y1="${oy+88}" x2="${x+40}" y2="${oy+88}" class="sk" stroke-width="2.5"/><circle cx="${x+46}" cy="${oy+88}" r="6" fill="${R}"/><line x1="${x}" y1="${oy+158}" x2="${x+40}" y2="${oy+158}" class="sk" stroke-width="2.5"/><circle cx="${x+46}" cy="${oy+158}" r="6" fill="${GN}"/>`}).join('')
+ +T(ox+370,oy+118,'赤(シアニン5)','text-anchor="end" font-size="12" style="fill:'+R+'"')+T(ox+370,oy+188,'緑(シアニン3)','text-anchor="end" font-size="12" style="fill:'+GN+'"')
+ +cap(ox,oy,'逆転写でDNA(cDNA)に写し、色素を組み込む'),
+(ox,oy)=>head(ox,oy,3,'混ぜて1枚のチップに流す')
+ +tube(ox+50,oy+80,[0,1,2,3,4,5].map(i=>`<circle cx="${ox+57+(i%2)*14}" cy="${oy+92+Math.floor(i/2)*14}" r="5" fill="${i%2?GN:R}"/>`).join(''))
+ +T(ox+64,oy+160,'同じ量ずつ','text-anchor="middle" font-size="12"')
+ +arrow(ox+96,oy+110,ox+176)
+ +`<rect x="${ox+186}" y="${oy+66}" width="180" height="96" rx="4" class="chip"/>`
+ +[...Array(15)].map((_,i)=>`<circle cx="${ox+206+35*(i%5)}" cy="${oy+86+28*Math.floor(i/5)}" r="8" fill="#fff" stroke="#c9d0d9"/>`).join('')
+ +T(ox+276,oy+184,'一晩、一定の温度 → 洗う','text-anchor="middle" font-size="12"')
+ +cap(ox,oy,'同じプローブに赤と緑が奪い合うように結合する'),
+(ox,oy)=>head(ox,oy,4,'2種類のレーザーで読む'),
+(ox,oy)=>head(ox,oy,5,'スポットごとに 赤÷緑')
+ +T(ox+24,oy+70,'遺伝子','font-size="12" class="sub"')+T(ox+140,oy+70,'赤','text-anchor="end" font-size="12" class="sub"')+T(ox+192,oy+70,'緑','text-anchor="end" font-size="12" class="sub"')+T(ox+258,oy+70,'赤÷緑','text-anchor="end" font-size="12" class="sub"')+T(ox+278,oy+70,'判定','font-size="12" class="sub"')
+ +`<line x1="${ox+20}" y1="${oy+78}" x2="${ox+380}" y2="${oy+78}" stroke="#d9dde3"/>`
+ +[['A',800,200,'4',R,'がんで多い'],['B',300,300,'1',Y,'差なし'],['C',100,500,'0.2',GN,'がんで少ない']].map((r,i)=>{const y=oy+104+30*i;return `<circle cx="${ox+30}" cy="${y-5}" r="7" fill="${r[4]}"/>`+T(ox+44,y,'遺伝子'+r[0],'font-size="14"')+T(ox+140,y,r[1],'text-anchor="end" font-size="14"')+T(ox+192,y,r[2],'text-anchor="end" font-size="14"')+T(ox+258,y,r[3],'text-anchor="end" font-size="15" font-weight="600"')+T(ox+278,y,r[5],'font-size="14" font-weight="600"'+(i==1?' style="fill:#9a6b00"':` style="fill:${r[4]}"`))}).join('')
+ +T(ox+200,oy+196,'2倍以上 → がんで活発/1/2以下 → 働きが落ちる','text-anchor="middle" font-size="12.5"')
+ +cap(ox,oy,'色素のくせを補正し、何十人分で確かめる'),
+(ox,oy)=>head(ox,oy,6,'別の方法で確かめる')
+ +`<rect x="${ox+24}" y="${oy+64}" width="352" height="54" rx="6" fill="#f5f7fa" stroke="#d9dde3"/>`+T(ox+40,oy+87,'定量PCR','font-size="15" font-weight="600"')+T(ox+40,oy+108,'mRNAの量を測り直す','font-size="13"')
+ +`<rect x="${ox+24}" y="${oy+130}" width="352" height="54" rx="6" fill="#f5f7fa" stroke="#d9dde3"/>`+T(ox+40,oy+153,'組織を染める','font-size="15" font-weight="600"')+T(ox+40,oy+174,'タンパク質が実際に増えているか','font-size="13"')
+ +cap(ox,oy,'mRNAの量とタンパク質の量は別なので確認する')
+];
+/* 手順4:赤と緑の画像を重ねる */
+const P=[[.9,.2],[.3,.3],[.1,.8],[.7,.6],[.2,.9],[.8,.1],[.5,.5],[.1,.2],[.6,.2],[.4,.4],[.2,.6],[.9,.8],[.3,.9],[.7,.3],[.15,.15],[.5,.9]];
+const img=(x,y,f)=>`<rect x="${x}" y="${y}" width="92" height="92" fill="#fff" stroke="#c9d0d9"/>`+P.map(([r,g],i)=>{const c=f(r,g);return `<circle cx="${x+14+21*(i%4)}" cy="${y+14+21*Math.floor(i/4)}" r="8" fill="${c[0]}" fill-opacity="${.08+.92*c[1]}" stroke="#c9d0d9" stroke-width=".6"/>`}).join('');
+const mix=(r,g)=>{const q=r/(r+g);return [q>.65?R:q<.35?GN:Y,Math.max(r,g)]};
+S[3]=(ox,oy)=>head(ox,oy,4,'2種類のレーザーで読む')
+ +img(ox+16,oy+64,(r,g)=>[R,r])+T(ox+124,oy+116,'+','text-anchor="middle" font-size="22"')+img(ox+138,oy+64,(r,g)=>[GN,g])
+ +arrow(ox+236,oy+110,ox+272)+img(ox+284,oy+64,mix)
+ +T(ox+62,oy+176,'赤の明るさ','text-anchor="middle" font-size="12"')+T(ox+184,oy+176,'緑の明るさ','text-anchor="middle" font-size="12"')+T(ox+330,oy+176,'重ねた画像','text-anchor="middle" font-size="12"')
+ +cap(ox,oy,'赤用・緑用で別々に読み、2枚の画像を重ねる');
+document.getElementById('flow').innerHTML=S.map((f,i)=>f(400*(i%3),240*Math.floor(i/3))).join('');
+}
+</script>
+<script>
+{
+const G='#1f9d55',$=i=>document.getElementById(i);
+const col=['pru','gr','X','gr','pru'];
+const probe=(x,y,h,w,d)=>col.map((c,s)=>`<rect x="${x}" y="${y+h*s}" width="${w}" height="${h}" class="${c=='X'?d:c}" stroke="#10131a" stroke-width=".5"/>`).join('');
+/* 使い道②のアイコン */
+$('snpIcon').innerHTML=`<rect x="80" y="100" width="150" height="6" class="gr"/>`+probe(110,30,14,12,'car')+probe(180,30,14,12,'org')
+ +`<line x1="128" y1="28" x2="128" y2="98" stroke="#10131a" stroke-width="2.5" opacity=".8"/><circle cx="128" cy="20" r="6" fill="${G}" filter="url(#glow)"/>`
+ +`<text x="102" y="77" text-anchor="end" font-size="13" font-weight="600" style="fill:#c1121f">A</text><text x="198" y="77" font-size="13" font-weight="600" style="fill:#e07b00">G</text>`;
+/* 基板上で合成 */
+const PX=[330,370,410,450,490],H=[3,2,3,1,2],LIT=[0,2],LV=['car','org','pru'];
+let s=`<rect x="310" y="140" width="220" height="10" fill="#10131a"/>`;
+PX.forEach((x,i)=>{
+  for(let b=0;b<H[i];b++)s+=`<rect x="${x}" y="${222-14*(b+1)}" width="12" height="14" class="${LV[b%3]}" stroke="${LIT.includes(i)&&b==H[i]-1?'#c1121f':'#10131a'}" stroke-width="${LIT.includes(i)&&b==H[i]-1?2:.5}"/>`;
+  if(LIT.includes(i))s+=`<rect x="${x-4}" y="140" width="20" height="10" fill="#fff"/><line x1="${x+6}" y1="88" x2="${x+6}" y2="138" stroke="#f0b400" stroke-width="5"/><line x1="${x+6}" y1="152" x2="${x+6}" y2="${222-14*H[i]-4}" stroke="#f0b400" stroke-width="5" opacity=".5"/>`;
+});
+s+=`<text x="352" y="104" font-size="13">光</text><text x="470" y="170" font-size="12" class="sub">マスク</text>`;
+$('synth').innerHTML=s;
+/* 一塩基多型の対 */
+let q='';
+[[50,'car','A','プローブ①(Aを含む)',1],[310,'org','G','プローブ②(Gを含む)',0]].forEach(([bx,d,l,t,on])=>{
+  q+=`<text x="${bx+100}" y="44" text-anchor="middle" font-size="15" font-weight="600">${t}</text><rect x="${bx}" y="60" width="200" height="180" fill="#f5f7fa" stroke="#10131a"/><rect x="${bx+15}" y="220" width="170" height="12" class="gr"/>`;
+  [0,1,2].forEach(k=>{const px=bx+45+50*k;q+=probe(px,130,18,14,d)+`<text x="${px+7}" y="179" text-anchor="middle" font-size="11" font-weight="600" style="fill:#fff">${l}</text>`;
+    if(on)q+=`<line x1="${px+20}" y1="100" x2="${px+20}" y2="216" stroke="#10131a" stroke-width="2.5" opacity=".8"/><circle cx="${px+20}" cy="92" r="7" fill="${G}" filter="url(#glow)"/>`});
+  q+=`<text x="${bx+100}" y="255" text-anchor="middle" font-size="14" ${on?'class="em"':'class="sub"'}>${on?'よく結合して光る':'結合しにくく暗い'}</text>`;
+});
+$('snp').innerHTML=q;
+/* フォーカス型 */
+const F=[.9,.3,.6,.15,.8,.4,1,.2,.7,.5,.25,.6,.9,.35,.1,.75,.2,.5,.85,.3,.45,.95,.15,.6,.7];
+/* 7. DNAを使う理由のアイコン */
+let d=`<path d="M70 76H280M70 96H280" stroke="#0b4f8a" stroke-width="3"/>`;for(let x=78;x<280;x+=14)d+=`<line x1="${x}" y1="76" x2="${x}" y2="96" stroke="#0b4f8a" stroke-width="1.5"/>`;
+$('dnaIcon').innerHTML=d;
+let L=`<line x1="30" y1="82" x2="270" y2="82" stroke="#c1121f" stroke-width="3"/><line x1="30" y1="60" x2="190" y2="60" stroke="#10131a" stroke-width="3"/>`;
+for(let x=38;x<270;x+=16)L+=`<line x1="${x}" y1="${x<190?60:70}" x2="${x}" y2="82" stroke="#999" stroke-width="1"/>`;
+[50,110,170].forEach(x=>L+=`<line x1="${x}" y1="60" x2="${x}" y2="50" stroke="#10131a" stroke-width="1.5"/><circle cx="${x}" cy="44" r="6" fill="${G}"/>`);
+L+=`<circle cx="238" cy="18" r="6" fill="${G}"/><line x1="238" y1="24" x2="238" y2="34" stroke="#10131a" stroke-width="1.5"/><path d="M230 34L204 52" stroke="#10131a" stroke-width="1.5" marker-end="url(#ahK)"/>`
+ +`<text x="30" y="104" font-size="12" style="fill:#c1121f">mRNA(鋳型)</text><text x="252" y="22" font-size="12">色素つき</text>`;
+$('labelIcon').innerHTML=L;
+let P2=`<rect x="20" y="80" width="270" height="10" class="gr"/><path d="M40 70H276" stroke-width="3" stroke="#0b4f8a"/><path d="M40 46H276" stroke-width="3" stroke="#10131a"/>`;
+for(let x=48;x<276;x+=14)P2+=`<line x1="${x}" y1="46" x2="${x}" y2="70" stroke="#999" stroke-width="1.2"/>`;
+P2+=`<circle cx="284" cy="46" r="7" fill="${G}"/><text x="40" y="32" font-size="12">検体のDNA</text><text x="40" y="106" font-size="12" style="fill:#0b4f8a">プローブ(基板に固定)</text>`;
+$('pairIcon').innerHTML=P2;
+/* 9. 鎖の向き */
+const box=(x,y,s,c)=>s.split('').map((ch,i)=>`<rect x="${x+28*i}" y="${y}" width="26" height="26" fill="#fff" stroke="${c}" stroke-width="1.6"/><text x="${x+28*i+13}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="600" style="fill:${c}">${ch}</text>`).join('');
+const ends=(x,y,a,b)=>`<text x="${x-6}" y="${y+18}" text-anchor="end" font-size="13">${a}</text><text x="${x+170}" y="${y+18}" font-size="13">${b}</text>`;
+const pairs=(x,y1,y2)=>[0,1,2,3,4,5].map(i=>`<line x1="${x+28*i+13}" y1="${y1}" x2="${x+28*i+13}" y2="${y2}" stroke="#999" stroke-width="1.2"/>`).join('');
+const C1='#c1121f',C2='#0b4f8a';
+const tt=(x,y,s,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${o}>${s}</text>`;
+const ar=(x1,x2,y,l,sl='')=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#10131a" stroke-width="2" marker-end="url(#ahK)"/>`+tt((x1+x2)/2,y-10,l,'font-size="14" font-weight="600"')+(sl?tt((x1+x2)/2,y+22,sl,'font-size="12" style="fill:#1f9d55"'):'');
+const dye=(x,idx,y)=>idx.map(i=>`<circle cx="${x+28*i+13}" cy="${y}" r="6" fill="${G}"/>`).join('');
+let st=tt(143,40,'遺伝子(DNA)','font-size="16" font-weight="600"')
+ +box(60,70,'ATGGCT',C1)+ends(60,70,"5'","3'")+pairs(60,96,124)+box(60,124,'TACCGA',C2)+ends(60,124,"3'","5'")
+ +tt(143,178,'センス鎖(コード鎖)','font-size="13" style="fill:'+C1+'"')+tt(143,198,'アンチセンス鎖(鋳型鎖)','font-size="13" style="fill:'+C2+'"')
+ +ar(254,336,97,'転写')
+ +tt(443,40,'mRNA(検体のもと)','font-size="16" font-weight="600"')+box(360,84,'AUGGCU',C1)+ends(360,84,"5'","3'")
+ +tt(443,144,'センス鎖と同じ配列','font-size="13" style="fill:'+C1+'"')+tt(443,164,'(TがUになるだけ)','font-size="13" class="sub"')
+ +ar(556,618,97,'逆転写','色素をとりこむ')
+ +tt(723,40,'検体のDNA(cDNA)','font-size="16" font-weight="600"')+dye(640,[1,4],74)+box(640,84,'TACCGA',C2)+ends(640,84,"3'","5'")
+ +tt(723,144,'アンチセンス側','font-size="13" style="fill:'+C2+'"')+tt(723,164,'色素はこちらにつく','font-size="13" style="fill:#1f9d55"')
+ +ar(836,900,97,'結合')
+ +tt(1023,40,'チップの上','font-size="16" font-weight="600"')+dye(940,[1,4],60)+box(940,70,'TACCGA',C2)+ends(940,70,"3'","5'")+pairs(940,96,124)+box(940,124,'ATGGCT',C1)+ends(940,124,"5'","3'")
+ +`<rect x="930" y="152" width="190" height="12" class="gr"/>`
+ +tt(1023,190,'プローブ=センス側の配列','font-size="14" class="em"')+tt(1023,210,'検体のDNA=アンチセンス側','font-size="13" style="fill:'+C2+'"')
+ +tt(600,270,'赤(センス側)と青(アンチセンス側)が、相補的に向かい合って結合する','font-size="15"');
+$('strand').innerHTML=st;
+/* 8. 位置と遺伝子の対応 */
+const V=[[999,300,120,999],[410,820,790,60],[230,90,520,150],[999,640,330,999]],RW='ABCD';
+const corner=(i,j)=>(i==0||i==3)&&(j==0||j==3);
+let m=tt(190,40,'① スキャン画像','font-size="16" font-weight="600"')+`<rect x="70" y="72" width="210" height="210" class="chip"/>`;
+V.forEach((r,j)=>{m+=tt(58,j*50+107,RW[j],'font-size="13"');r.forEach((v,i)=>{m+=`<circle cx="${100+50*i}" cy="${102+50*j}" r="15" fill="${G}" fill-opacity="${.08+.92*v/999}" stroke="${corner(i,j)?'#c1121f':'#c9d0d9'}" stroke-width="${corner(i,j)?2.5:1}"/>`})});
+[0,1,2,3].forEach(i=>m+=tt(100+50*i,66,i+1,'font-size="13"'));
+m+=tt(175,304,'四隅=必ず光る目印(格子のずれを補正)','font-size="13" style="fill:#c1121f"');
+m+=`<line x1="312" y1="177" x2="392" y2="177" stroke="#10131a" stroke-width="2" marker-end="url(#ahK)"/>`;
+m+=tt(560,40,'② 格子を合わせて数値化','font-size="16" font-weight="600"');
+V.forEach((r,j)=>{m+=tt(456,j*44+113,RW[j],'font-size="13"');r.forEach((v,i)=>{const hl=(j==1&&(i==1||i==2))||(j==2&&i==3);m+=`<rect x="${472+44*i}" y="${84+44*j}" width="44" height="44" fill="${hl?'#fdecee':'#fff'}" stroke="${corner(i,j)?'#c1121f':'#c9d0d9'}" stroke-width="${corner(i,j)?2:1}"/>`+tt(494+44*i,111+44*j,v,'font-size="13"'+(hl?' font-weight="600"':''))})});
+[0,1,2,3].forEach(i=>m+=tt(494+44*i,76,i+1,'font-size="13"'));
+m+=tt(560,304,'各スポットの明るさを数字にする','font-size="13" class="sub"');
+m+=`<line x1="672" y1="177" x2="742" y2="177" stroke="#10131a" stroke-width="2" marker-end="url(#ahK)"/>`;
+m+=tt(970,40,'③ 対応表と照らし合わせる','font-size="16" font-weight="600"');
+const hd=[['位置',774],['プローブID',834],['遺伝子名',960],['明るさ',1160]];
+hd.forEach(([s,x],k)=>m+=`<text x="${x}" y="96" font-size="13" class="sub" ${k==3?'text-anchor="end"':''}>${s}</text>`);
+m+=`<line x1="770" y1="106" x2="1164" y2="106" stroke="#d9dde3"/>`;
+[['B-2','P-00127','遺伝子A','820'],['B-3','P-00128','遺伝子A','790'],['C-4','P-04512','遺伝子B','150']].forEach((r,k)=>{const y=134+30*k;m+=`<text x="774" y="${y}" font-size="14">${r[0]}</text><text x="834" y="${y}" font-size="14">${r[1]}</text><text x="960" y="${y}" font-size="14" font-weight="600">${r[2]}</text><text x="1160" y="${y}" font-size="14" text-anchor="end">${r[3]}</text>`});
+m+=`<line x1="770" y1="210" x2="1164" y2="210" stroke="#d9dde3"/>`;
+m+=tt(967,240,'遺伝子Aは2つのプローブの値をまとめる → 約805','font-size="14" class="em"');
+m+=tt(967,304,'ソフトウェアが自動で読み取る','font-size="13" class="sub"');
+$('map').innerHTML=m;
+$('focus').innerHTML=F.map((b,i)=>`<circle cx="${360+30*(i%5)}" cy="${60+30*Math.floor(i/5)}" r="10" fill="${G}" fill-opacity="${.08+.92*b}" stroke="#c9d0d9"/>`).join('');
+}
+</script>
+</body>
+</html>
